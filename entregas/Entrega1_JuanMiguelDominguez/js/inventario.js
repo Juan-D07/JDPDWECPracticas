@@ -15,7 +15,8 @@ class Item {
         this.maxStack=maxStack
     }
     set quantity(value){
-        this._quantity=value
+
+        if (Number.isInteger(value))this._quantity=value
     }
 
     get quantity(){
@@ -35,13 +36,13 @@ class Item {
     }
 }
 
-let validItems=[
-    new Item("espada", "espada de diamante", 1,1),
-    new Item("pico", "pico de hierro", 1,1),
-    new Item("piedra", "piedra de mina", 1,64),
-    new Item("antorcha", "antorcha de mina", 1,64),
-    new Item("manzana", "manzana de casa", 1,64)
-];
+//declaramos los estandares de descripcion y de stack maximos
+let itemsMaxStack={"espada":1,"pico":1,"piedra":64,"manzana":64,"antorcha":64};
+let itemsDescription={"espada":"espada de diamante",
+                "pico":"pico de hierro",
+                "piedra":"piedra de mina",
+                "manzana":"antorcha de mina",
+                "antorcha":"manzana de casa"};
 
 //Mostrar inventory
 function showFullInventory(){
@@ -141,46 +142,57 @@ function searchFreeSpaceN(nameS){
 }
 
 //Anade un objeto al inventory
+// objN: nombre del objeto que introducio el usuario (object Name)
+// objQ: cantidad del objeto que introducio el usuario (object Quantity)
 function objectAddition(objN, objQ){
     let position;
     // Validamos si en el nombre es valido
     let availableNames=["espada","pico","piedra","manzana","antorcha"]
     if (!availableNames.includes(objN)) return "error en la entrada del nombre, volver a intentar";
+    //validacion cantidad de objetos
+    if (objQ<0) "error en la entrada, cantidad no es mayor a cero";
 
     // si el objeto tiene el nombre espada o pico, la cantidad introducida es igual a uno
     // y hay espacio libre, el objeto es anadido.
     if (objN=="espada" || objN=="pico"){
-        if(objQ!=1){ return "error en la entrada, cantidad no es uno 1";}
-        position=searchFreeSpace();
-        if (position==null) return "el inventory esta lleno";
-        inventory[position[0]][position[1]]=new Item(objN, objD, objQ,1);
-    }
-    else{
-        // si el objeto tiene el nombre manzana, piedra o antorcha, la cantidad introducida es correcta
-        if (objQ<0 || objQ>64) "error en la entrada, cantidad no esta entre 1 y 64";
-        //mientras haiga objetos del mismo nombre con espacio y todavia haiga cantidad por anadir 
-        position=searchFreeSpaceN(objN);
-        while(position!=null && objQ>0){
-            //si la cantidad entra a media en un stack
-            if(inventory[position[0]][position[1]].quantity+objQ>64){
-                objQ= inventory[position[0]][position[1]].quantity+objQ-64
-                inventory[position[0]][position[1]].quantity =64;
-            }
-            //si la cantidad entra por completo a un stack
-            else if (inventory[position[0]][position[1]].quantity+objQ<=64){
-                inventory[position[0]][position[1]].quantity+=objQ;
-                objQ=0;
-                return "cantidad de objeto añadido";
-            }
-            position=searchFreeSpaceN(objN);
+        counter=0;
+        for (let i=0;i<objQ;i++){
+            position=searchFreeSpace();
+            if (position==null) return "el inventory esta lleno \t se han añadido "+counter+" "+objN+"(s)";
+            inventory[position[0]][position[1]]=new Item(objN, itemsDescription[objN], 1,itemsMaxStack[objN]);
+            counter++;
         }
-        // si todavia queda cantidad y los objetos con el mismo nombre estan llenos
-        position=searchFreeSpace();
-        if (position==null) return "el inventory esta lleno, se han quedado "+objQ+" items fuera";
-        inventory[position[0]][position[1]]=new Item(objN, objD, objQ,64);
+        return "Se han añadido "+counter+" "+objN+"(s)";
     }
 
-    return "objeto añadido en posicion: " + position;
+    // si el objeto tiene el nombre manzana, piedra o antorcha, la cantidad introducida es correcta
+    
+    //mientras haiga objetos del mismo nombre con espacio y todavia haiga cantidad por anadir 
+    position=searchFreeSpaceN(objN);
+    while(position!=null && objQ>0){
+        //si la cantidad entra a media en un stack
+        if(inventory[position[0]][position[1]].quantity+objQ>64){
+            objQ= inventory[position[0]][position[1]].quantity+objQ-64
+            inventory[position[0]][position[1]].quantity =64;
+        }
+        //si la cantidad entra por completo a un stack
+        else if (inventory[position[0]][position[1]].quantity+objQ<=64){
+            inventory[position[0]][position[1]].quantity+=objQ;
+            objQ=0;
+            return "cantidad de objeto añadido";
+        }
+        position=searchFreeSpaceN(objN);
+    }
+    // si todavia queda cantidad y los objetos con el mismo nombre estan llenos
+    while(objQ>0){
+        position=searchFreeSpace();
+        if (position==null) return "el inventory esta lleno, se han quedado "+objQ+" items fuera";
+        inventory[position[0]][position[1]]=objQ<64?new Item(objN, itemsDescription[objN], objQ,itemsMaxStack[objN]):new Item(objN, itemsDescription[objN], itemsMaxStack[objN],itemsMaxStack[objN]);
+        objQ-=64;
+    }
+    
+
+    return "Ultimo objeto añadido en la posicion: " + position;
 }
 
 // mover objeto
@@ -236,10 +248,10 @@ function removeObejct(string1){
     if (inventory[pos1[0]][pos1[1]]==null) return "posicion de eliminacion vacia";
 
     //confirmacion de eliminacion
-    let confirmation = prompt('Eliminar objeto '+inventory[pos1[0]][pos1[1]].name+' en '+pos1 +'? (si/no)');
+    let confirmation = confirm('Seguro que quires eliminar el objeto '+inventory[pos1[0]][pos1[1]].name+' en '+pos1 +'?');
     
     // elimnacion
-    if (confirmation.toLowerCase()=='si'){
+    if (confirmation){
         inventory[pos1[0]][pos1[1]]=null;
         return "Objeto elimando";
     }

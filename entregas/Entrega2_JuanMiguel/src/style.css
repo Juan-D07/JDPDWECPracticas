@@ -1,0 +1,171 @@
+/* =====================================================================
+   INVENTARIO DE MINECRAFT · Estilos
+   ===================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 24px;
+    background: rgb(217, 245, 255);
+    color: black;
+    font-family: sans-serif;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+    background: rgb(0, 0, 63);
+    color: white;
+}
+
+
+.btn:hover{
+    background: rgb(34, 34, 95);
+}
+
+
+/* ---------- Panel e inventario ---------- */
+
+.panel {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    background: rgb(255, 255, 255);
+    border-radius: 14px;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.178);
+}
+
+.panel-titulo {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.cuadricula {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+/* La casilla puede ser un <div> o un <button>: los dos quedan igual */
+.objeto {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    margin: 0;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background: rgb(247, 253, 255);
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 6px;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    overflow: hidden;
+}
+
+.casilla.ocupada {
+    background: var(--casilla-ocupada);
+    border-color: var(--casilla-ocupada-borde);
+    cursor: pointer;
+}
+
+.casilla.ocupada:hover {
+    border-color: var(--verde);
+}
+
+.casilla.seleccionada {
+    border: 2px solid var(--verde);
+    box-shadow: 0 0 0 3px rgba(47, 107, 79, 0.15);
+}
+
+.nombreObjeto {
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- Mensaje junto a la cuadrícula ---------- */
+
+.mensaje {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+.mensaje.exito {
+    color: var(--verde);
+    font-weight: 600;
+}
+
+.mensaje.error {
+    color: var(--rojo);
+    font-weight: 600;
+}
+
+dialog {
+  border: 1px solid #999;
+  border-radius: 6px;
+  padding: 1.5rem;
+  width: 340px;
+}
+
+dialog label {
+  display: block;
+  margin-top: 0.8rem;
+}
+
+dialog input,
+dialog textarea {
+  width: 100%;
+  padding: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.botones-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}

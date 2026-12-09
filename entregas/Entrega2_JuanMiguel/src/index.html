@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="/main.js" defer></script>
+    <header class="cabecera">
+        <h1>Inventario de Minecraft</h1>
+        <div class="acciones">
+            <button type="button" id="btnAnadir" class="btn btn-primario">Añadir al inventario</button>
+            <button type="button" id="btnEliminar" class="btn btn-secundario" disabled>Eliminar unidades</button>
+        </div>
+    </header>
+
+    <main class="panel">
+        <h2 class="panel-titulo">Barra de accesos rápidos</h2>
+        <div id="barraRapida" class="cuadricula">
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+        </div>
+
+        <h2 class="panel-titulo">Inventario principal</h2>
+        <div id="inventarioPrincipal" class="cuadricula">
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+            <div class="objeto"><span class="nombreObjeto"></span></div>
+        </div>
+
+        <p id="mensajeEstado"></p>
+    </main>
+
+
+    <!-- DIALOGS -->
+
+     <dialog id="dialogAnadir" aria-labelledby="tituloDialogAnadir">
+    <form id="formAnadir">
+      <h2 id="tituloDialogAnadir">Añadir al inventario</h2>
+
+      <div id="pasoNombre">
+        <label for="inputNombre">Nombre del objeto</label>
+        <input id="inputNombre" type="text" autocomplete="off">
+        <div class="botones-modal">
+          <button id="btnCancelar1" type="button">Cancelar</button>
+          <button id="btnContinuar" type="button" disabled>Continuar</button>
+        </div>
+      </div>
+
+      <div id="pasoDetalles" hidden>
+        <p id="nombreSeleccionadoModal"></p>
+
+        <div id="camposObjetoNuevo" hidden>
+          <label for="inputDescripcion">Descripción</label>
+          <textarea id="inputDescripcion" rows="3"></textarea>
+
+          <label for="inputMaxStack">Máximo por stack</label>
+          <input id="inputMaxStack" type="number" min="1" max="64">
+        </div>
+
+        <label for="inputCantidad">Cantidad a añadir</label>
+        <input id="inputCantidad" type="number" min="1">
+
+        <div class="botones-modal">
+          <button id="btnCancelar2" type="button">Cancelar</button>
+          <button id="btnConfirmarAnadir" type="submit" disabled>Añadir</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+    
+</body>
+</html>
