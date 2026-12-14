@@ -121,9 +121,7 @@ async function cargarInventario() {
     const datos = await respuesta.json();
     inventario = crearObjetosInventario(datos);
     actualizarInventarioDOM();
-    console.log(datos);
   } catch (error) {
-    console.error(error);
     mensajeEstado.textContent = "Error al conectar con el servidor.";
   }
   
@@ -160,7 +158,6 @@ function actualizarInventarioDOM() {
       const nuevoContenedor = document.createElement("div");
       nuevoContenedor.innerHTML=slot==null?"<span class='nombreObjeto'></span>":"<span class='nombreObjeto'>"+slot.name+"\n "+slot.quantity+"/"+slot.maxStack+"   </span>";
       nuevoContenedor.classList.add("objeto");
-      console.log("xd");
       if(i==0){
         barraRapida.appendChild(nuevoContenedor);
       }
@@ -256,7 +253,6 @@ function addItem(objN,objD,objQ,objMax){
     
     //mientras haiga objetos del mismo nombre con espacio y todavia haiga cantidad por anadir 
     let position=searchFreeSpaceN(objN);
-    console.log(position)
     while(position!=null && objQ>0){
         //si la cantidad entra a media en un stack
         if(inventario[position[0]][position[1]].quantity+objQ>objMax){
@@ -274,7 +270,6 @@ function addItem(objN,objD,objQ,objMax){
     // si todavia queda cantidad y los objetos con el mismo nombre estan llenos
     while(objQ>0){
         position=searchFreeSpace();
-        console.log(position)
         if (position==null) return objQ;
         inventario[position[0]][position[1]]=objQ<objMax?new Item(objN, objD, objQ,objMax):new Item(objN, objD, objMax,objMax);
         objQ-=objMax;
